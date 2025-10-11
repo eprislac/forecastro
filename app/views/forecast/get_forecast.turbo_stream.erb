@@ -1,0 +1,5 @@
+<%= turbo_stream.replace "get_forecast",
+                     partial: "forecast/results",
+                     locals: {
+                       forecast: @forecast.with_indifferent_access,
+                     } %>

@@ -1,0 +1,103 @@
+<div
+  class="
+    mx-auto grid-cols-24 from-gray-200 bg-gradient-to-b to-indigo-900 rounded-lg
+    shadow-lg p-3 flex-col
+  "
+>
+  <header
+    class="
+      w-full items-center rounded-lg col-start-12 w-full row-start-1 justify-between
+      p-4 mb-4 rounded-lg
+    "
+  >
+    <h1 class="w-full font-bold text-2xl text-gray-900 ">Welcome to the great Forcastro!</h1>
+  </header>
+  <div class=" flex flex-row w-full p-10 dark:bg-white/10 ">
+    <content
+      class="w-1/4 col-start-3 grid-cols-10 text-gray-900 justify-between mb-8"
+    >
+      <div class=" flex-col items-center justify-between">
+        <p>Enter your address to retrieve a forecast:</p>
+      </div>
+      <div
+        class="
+          items-center justify-between border-blue-950 border border-2 rounded-lg p-2
+        "
+      >
+      <%= turbo_frame_tag "forecast_form" do %>
+          <%= form_with id: 'address', url: get_forecast_path, method: :post, format: :turbo_stream, local: false, data: { remote: true, turbo: true, turbo_stream: true } do |form| %>
+          <div class="items-center justify-between mb-4">
+            <%= form.label :city, "City", class: "block text-gray-700 text-sm font-bold mb-2" %>
+            <%= form.text_field :city,
+                            class:
+                              "shadow appearance-none border bg-white rounded w-full \
+                                                                                                                                py-2 px-3 text-gray-700 leading-tight focus:outline-none \
+                                                                                                                                focus:shadow-outline" %>
+          </div>
+
+          <div class="items-center justify-between mb-4">
+            <em>--- Or ---</em>
+          </div>
+          <div class="items-center justify-between mb-4">
+            <%= form.label :zip, "ZIP Code", class: "block text-gray-700 text-sm font-bold mb-2" %>
+            <%= form.text_field :zip,
+                            class:
+                              "shadow appearance-none border bg-white rounded w-full \
+                                                                              py-2 px-3 text-gray-700 leading-tight focus:outline-none \
+                                                                              focus:shadow-outline" %>
+          </div>
+          <div class="text-right justify-between">
+            <button
+              class="
+                bg-blue-900 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded
+                focus:outline-none focus:shadow-outline
+              "
+            >Get Forecast</button>
+            <%# Using button_to was causing a full page refresh instead of a
+            <%# <%= button_to "Get Forecast", %>
+            <%# get_forecast_path(params[:zip], params[:city]), %>
+            <%# form: { %>
+            <%#   data: { %>
+            <%#     turbo: true, %>
+            <%#     turbo_frame: "get_forecast", %>
+            <%#     turbo_method: "post", %>
+            <%#     remote: true, %>
+            <%#     turbo_stream: true %>
+            <%#   }, %>
+            <%# }, %>
+            <%# headers: { Accept: "text/vnd.turbo-stream.html" }, %>
+            <%# class: %>
+            <%#   "bg-blue-900 hover:bg-blue-700 text-white font-bold \ %>
+            <%#                                                   py-2 px-4 rounded focus:outline-none focus:shadow-outline" %1> %>
+          </div>
+      </div>
+    <% end %>
+  <% end %>
+    </content>
+    <content class="w-1/2 grid-cols-10 p-4 m-4">
+      <%= turbo_frame_tag "get_forecast" %>
+    </content>
+  </div>
+  <script>
+    document.addEventListener("turbo:load", () => {
+      document.addEventListener("turbo:before-fetch-request", (event) => {
+      if (event.target.dataset["turboStream"] === "false")
+        event.detail.fetchOptions.headers["Accept"] = "text/html, application/xhtml+xml"
+      })
+
+      const form = document.getElementById("address");
+      if (form) {
+        let button = form.querySelector('button[type="submit"]');
+        if (button) {
+          button.addEventListener("click", () => {
+            event.preventDefault();
+            document.getElementById('address').requestSubmit();
+          <%# const submitButton = form.querySelector('button[type="submit"]'); %>
+          <%# if (submitButton) { %>
+          <%#   submitButton.disabled = true; %>
+          <%#   submitButton.textContent = "Loading..."; %>
+          <%# } %>
+        });
+      }
+    });
+</div>
