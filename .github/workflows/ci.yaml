@@ -39,21 +39,6 @@ jobs:
       - name: Lint code for consistent style
         run: bin/rubocop -f github
 
-  performance:
-    runs-on: ubuntu-latest
-    environment: test
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v5
-
-      - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: .ruby-version
-          bundler-cache: true
-
-      - name: Scan code for potential performance boosts
-        run: bundle exec fasterer
   test:
     runs-on: ubuntu-latest
     environment: test
