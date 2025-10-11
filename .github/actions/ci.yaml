@@ -76,16 +76,16 @@ jobs:
         with:
           sqlite-version: 3.40.0
           sqlite-year: 2022
-        run: |
-          bundle exec bin/rails db:create
-          bundle exec bin/rails db:migrate
 
       - name: Run RSpec tests
         env:
           RAILS_ENV: test
           WEATHER_API_KEY: fake_api_key
           WEATHER_API_URL: http://api.weatherapi.com/v1/forecast.json
-        run: bundle exec rspec -f doc
+        run: |
+          bundle exec bin/rails db:create
+          bundle exec bin/rails db:migrate
+          bundle exec rspec -f doc
 
       # - name: Run Cucumber feature tests
       #   env:
