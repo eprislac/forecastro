@@ -81,12 +81,6 @@ jobs:
           gem install bundler
           bundle install
 
-      - name: Setup SQLite
-      - uses: actions/setup-sqlite@v1
-        with:
-          sqlite-version: 3.40.0
-          sqlite-year: 2022
-
       - name: Run RSpec tests
         env:
           RAILS_ENV: test
