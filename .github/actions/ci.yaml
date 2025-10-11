@@ -70,13 +70,14 @@ jobs:
         run: |
           gem install bundler
           bundle install
+          bundle exec bin/rails db:create
           bundle exec bin/rails db:migrate
 
       - name: Run RSpec tests
         env:
           RAILS_ENV: test
-          WEATHER_API_KEY: ${{ variables.WEATHER_API_KEY }}
-          WEATHER_API_URL: ${{ variables.WEATHER_API_URL_ }}
+          WEATHER_API_KEY: fake_api_key
+          WEATHER_API_URL: http://api.weatherapi.com/v1/forecast.json
         run: bundle exec rspec -f doc
 
       # - name: Run Cucumber feature tests
