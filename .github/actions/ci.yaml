@@ -83,8 +83,7 @@ jobs:
           WEATHER_API_KEY: fake_api_key
           WEATHER_API_URL: http://api.weatherapi.com/v1/forecast.json
         run: |
-          bundle exec bin/rails db:create
-          bundle exec bin/rails db:migrate
+          bundle
           bundle exec rspec -f doc
 
       # - name: Run Cucumber feature tests
