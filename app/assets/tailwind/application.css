@@ -1,5 +1,6 @@
-@import "tailwindcss/base";
-@import "tailwindcss/components";
-@import "tailwindcss/utilities";
-/* app components */
-@import "./components/card.css";
+@import "tailwindcss";
+/* @import "tailwindcss/base"; */
+/* @import "tailwindcss/components"; */
+/* @import "tailwindcss/utilities"; */
+/* /1* app components *1/ */
+/* @import "./components/card.css"; */

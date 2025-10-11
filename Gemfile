@@ -75,18 +75,12 @@ group :test do
   gem "rspec-expectations", "~> 3.13"
   gem "rspec-rails", "~> 8.0"
   gem "webmock", "~> 3.25"
+  gem "simplecov", "~> 0.22.0"
+  gem "fasterer", "~> 0.11.0"
+  gem "simplecov-lcov", "~> 0.9.0"
+  gem "simplecov-json", "~> 0.2.3"
+  gem "simplecov-rspec", "~> 0.4.3"
+  gem "selenium", "~> 0.2.11"
 end
 
-gem "simplecov", "~> 0.22.0"
-gem "fasterer", "~> 0.11.0"
-
-gem "simplecov-lcov", "~> 0.9.0"
-
-gem "simplecov-json", "~> 0.2.3"
-
 gem "pry", "~> 0.15.2"
-
-gem "simplecov-rspec", "~> 0.4.3"
-
-
-gem "selenium", "~> 0.2.11"
