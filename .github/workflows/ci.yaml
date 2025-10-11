@@ -51,6 +51,12 @@ jobs:
         with:
           ruby-version: "3.2.0" # Adjust to your Ruby version
 
+      - name: Restore npm module cache
+        uses: actions/cache/restore@v3
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-build-${{ env.cache_name }}
+
       - name: Setup Node
         uses: actions/setup-node@v2
         with:
