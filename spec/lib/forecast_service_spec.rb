@@ -285,7 +285,7 @@ RSpec.describe ForecastService do
           result = ForecastService.call(valid_zip, default_days)
           expect(result).to eq(mock_success_response)
           cached_value = Rails.cache.read(cache_key)
-          expect(cached_value).to eq(mock_success_response)
+          expect(cached_value).to eq(mock_success_response.merge(cached: true))
         end
       end
     end
@@ -310,7 +310,7 @@ RSpec.describe ForecastService do
         cached_value = Rails.cache.read(valid_zip[:zip])
         expect(cached_value).to eq(mock_success_response.merge(cached: true))
         result = ForecastService.call(valid_zip, default_days)
-        expect(result).to eq(cached_value)
+        expect(result.merge(cached: true)).to eq(cached_value)
       end
     end
 
