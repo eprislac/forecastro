@@ -92,4 +92,13 @@ Feature: User gets weather forecast
     Then I should not see any weather data
 ```
 
-- ...
+## Docs:
+
+- Uses YARD to generate documentation from code comments
+- To generate docs, run:
+  `yard doc`
+- To view docs, open `doc/index.html` in a web browser
+- can also be viewed by running `yard server` and visiting `http://localhost:8808` in a web browser
+
+![docs1](https://github.com/eprislac/forecastro/blob/main/public/docs1.png?raw=true)
+![docs2](https://github.com/eprislac/forecastro/blob/main/public/docs2.png?raw=true)
