@@ -6,9 +6,9 @@
 
 ## Screenshots:
 
-![Zip](https://github.com/eprislac/forecastro/blob/main/public/screenshot1.png?raw=true)
+![City](https://github.com/eprislac/forecastro/blob/main/public/screenshot1.png?raw=true)
+![Zip](https://github.com/eprislac/forecastro/blob/main/public/screenshot3.png?raw=true)
 ![Cached](https://github.com/eprislac/forecastro/blob/main/public/screenshot2.png?raw=true)
-![City](https://github.com/eprislac/forecastro/blob/main/public/screenshot3.png?raw=true)
 
 - Ruby version: 3.4.5
 - Rails version: 8.0.3
