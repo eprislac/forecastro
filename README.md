@@ -1,6 +1,7 @@
 # Forecastro!
 
-A simple Ruby on Rails application that provides weather forecasts using the Weather API.
+## A simple Ruby on Rails application that provides weather forecasts using the Weather API.
+
 ![build](https://img.shields.io/github/actions/workflow/status/eprislac/forecastro/ci.yaml)
 
 ## Screenshots:
