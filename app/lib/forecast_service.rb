@@ -3,7 +3,8 @@ module ForecastService
   require "json"
 
   # @param address [Hash] The location for which to get the weather forecast.
-  #  # Example: { street1: "123 Main St", city: "Springfield", state: "IL", zip: "62701" }
+  # The address hash should include either :city or :zip key.
+  # Example: { city: "San Francisco, CA" } or { zip: "94103" }
   # @param days [Integer] Number of days to forecast (default is 5).
   # @return [Hash] The weather forecast data or an error message.
   def self.get_forecast(address, days = 5)
