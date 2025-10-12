@@ -31,6 +31,7 @@ Given(/^I visit the weather forecast page$/) do
   visit forecast_path
 end
 
+@javascript
 When(/^I enter '99999' into the 'zip' field$/) do
   within("turbo-frame#forecast_form") do
     fill_in 'zip', with: '99999'
@@ -42,6 +43,7 @@ When(/^I enter '99999' into the 'zip' field$/) do
       }.with_indifferent_access)
 end
 
+@javascript
 When(/^I enter '80202' into the 'zip' field$/) do
   within("turbo-frame#forecast_form") do
     fill_in 'zip', with: '80202'
@@ -52,9 +54,9 @@ When(/^I enter '80202' into the 'zip' field$/) do
   within('turbo-frame#forecast_form form#address') do
     click_button 'Get Forecast'
   end
-  # execute_script("document.querySelector('turbo-frame#forecast_form').removeAttribute('src')")
 end
 
+@javascript
 When(/^I enter 'Denver, CO' into the 'city' field$/) do
   within("turbo-frame#forecast_form") do
     fill_in 'city', with: 'Denver, CO'
@@ -67,13 +69,14 @@ When(/^I enter 'Denver, CO' into the 'city' field$/) do
   end
 end
 
+@javascript
 When(/^I enter 'InvalidCity' into the 'city' field$/) do
   within("turbo-frame#forecast_form") do
     fill_in 'city', with: 'InvalidCity'
   end
   allow_any_instance_of(ForecastController)
-    .stub(:forecast)
-    .and_return({ error: "Something's Wrong" }.with_indifferent_access)
+    .to receive(:forecast)
+      .and_return({ error: "Something's Wrong" }.with_indifferent_access)
   within('turbo-frame#forecast_form form#address') do
     click_button 'Get Forecast'
   end
@@ -88,15 +91,15 @@ end
 Then(/^I should see the current weather conditions$/) do
   assert_text("Forecast Results")
   assert_selector("#get_forecast")
-  # expect(page).to have_content("Forecast Results")
+  expect(page).to have_content("Forecast Results")
 end
 
 And(/^I should see a 5-day weather forecast$/) do
-    expect(page).to have_content("5-Day Forecast")
+  expect(page).to have_content("5-Day Forecast")
 end
 
 And(/^I should see appropriate weather icons for each day$/) do
-    expect(page).to have_css(".weather-icon", minimum: 6)
+  expect(page).to have_css(".weather-icon", minimum: 6)
 end
 
 And(/^the value for zip code '([^"]*)' is cached$/) do |zip|
