@@ -40,7 +40,7 @@
 
 - [Weather API](https://weatherapi.com) : Used to fetch weather data.
   the object it uses is too big to paste it its entirety, and we're only using a few fields from it. It takes either a city or zipcode as a param, so we accept either or both, and prefer zipcode when both are used. It returns current weather conditions, as well as a 5-day forecast.
-  - In-memory caching is implemented using Rails.cache, with a TTL of 30 minutes. For calls made with zip-codes. This is to reduce the number of API calls and improve performance. Cached data is used if available, otherwise a new API call is made.
+  - In-memory caching is implemented using Rails.cache, with a TTL of 30 minutes, for calls made with zip-codes. This is to reduce the number of API calls and improve performance. Cached data is used if available, otherwise a new API call is made.
 
 ## Testing:
 
