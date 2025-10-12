@@ -2,7 +2,9 @@
 
 A simple Ruby on Rails application that provides weather forecasts using the Weather API.
 
-[![Image](./public/forecastro_screenshot.png)](./public/screenshot1.png)
+[![Zip](https://github.com/eprislac/forecastro/blob/main/public/screenshot1.png?raw=true)]
+[![Cached](https://github.com/eprislac/forecastro/blob/main/public/screenshot2.png?raw=true)]
+[![City](https://github.com/eprislac/forecastro/blob/main/public/screenshot3.png?raw=true)]
 
 ## Table of Contents
 
