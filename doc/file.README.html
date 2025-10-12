@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>
+  File: README
+  
+    &mdash; Documentation by YARD 0.9.37
+  
+</title>
+
+  <link rel="stylesheet" href="css/style.css" type="text/css" />
+
+  <link rel="stylesheet" href="css/common.css" type="text/css" />
+
+<script type="text/javascript">
+  pathId = "README";
+  relpath = '';
+</script>
+
+
+  <script type="text/javascript" charset="utf-8" src="js/jquery.js"></script>
+
+  <script type="text/javascript" charset="utf-8" src="js/app.js"></script>
+
+
+  </head>
+  <body>
+    <div class="nav_wrap">
+      <iframe id="nav" src="file_list.html?1"></iframe>
+      <div id="resizer"></div>
+    </div>
+
+    <div id="main" tabindex="-1">
+      <div id="header">
+        <div id="menu">
+  
+    <a href="_index.html">Index</a> &raquo; 
+    <span class="title">File: README</span>
+  
+</div>
+
+        <div id="search">
+  
+    <a class="full_list_link" id="class_list_link"
+        href="class_list.html">
+
+        <svg width="24" height="24">
+          <rect x="0" y="4" width="24" height="4" rx="1" ry="1"></rect>
+          <rect x="0" y="12" width="24" height="4" rx="1" ry="1"></rect>
+          <rect x="0" y="20" width="24" height="4" rx="1" ry="1"></rect>
+        </svg>
+    </a>
+  
+</div>
+        <div class="clear"></div>
+      </div>
+
+      <div id="content"><div id='filecontents'>
+<h1 id="label-Forecastro-21">Forecastro!</h1>
+
+<h2 id="label-A+simple+Ruby+on+Rails+application+that+provides+weather+forecasts+using+the+Weather+API.">A simple Ruby on Rails application that provides weather forecasts using the Weather API.</h2>
+
+<p><img src="https://img.shields.io/github/actions/workflow/status/eprislac/forecastro/ci.yaml" alt="build"></p>
+
+<h2 id="label-Screenshots-3A">Screenshots:</h2>
+
+<p><img src="https://github.com/eprislac/forecastro/blob/main/public/screenshot1.png?raw=true" alt="City"> <img src="https://github.com/eprislac/forecastro/blob/main/public/screenshot3.png?raw=true" alt="Zip"> <img src="https://github.com/eprislac/forecastro/blob/main/public/screenshot2.png?raw=true" alt="Cached"></p>
+<ul><li>
+<p>Ruby version: 3.4.5</p>
+</li><li>
+<p>Rails version: 8.0.3</p>
+</li></ul>
+
+<h2 id="label-Tech+Used-3A">Tech Used:</h2>
+<ul><li>
+<p>Ruby on Rails</p>
+</li><li>
+<p>RSpec for testing</p>
+</li><li>
+<p>Turbo for interactivity</p>
+</li><li>
+<p>Cucumber for BDD (though not fully implemented due to Capybara issues)</p>
+</li><li>
+<p>Net::HTTP for API requests</p>
+</li><li>
+<p>Simple caching with Rails.cache</p>
+</li><li>
+<p>Tailwind.css for styling</p>
+</li><li>
+<p>brakeman for security checks</p>
+</li><li>
+<p>rubocop for linting</p>
+</li><li>
+<p>simplecov for test coverage</p>
+</li><li>
+<p>Fasterer for performance improvements</p>
+</li><li>
+<p>Weather API (weatherapi.com) for weather data</p>
+</li><li>
+<p>dotenv-rails for environment variable management</p>
+</li><li>
+<p>Github Actions for CI/CD</p>
+</li></ul>
+
+<h2 id="label-Setup+Instructions-3A">Setup Instructions:</h2>
+<ul><li>
+<p>Need to set the following env vars:</p>
+</li><li>
+<p><code>WEATHER_API_KEY</code>: API key for weatherapi.com</p>
+</li><li>
+<p><code>WEATHER_API_URL</code>: Base URL for the weather API (default: <a href="http://api.weatherapi.com/v1">api.weatherapi.com/v1</a>)</p>
+</li></ul>
+
+<h2 id="label-Services">Services</h2>
+<ul><li>
+<p><a href="https://weatherapi.com">Weather API</a> : Used to fetch weather data. the object it uses is too big to paste it its entirety, and we’re only using a few fields from it. It takes either a city or zipcode as a param, so we accept either or both, and prefer zipcode when both are used. It returns current weather conditions, as well as a 5-day forecast.</p>
+</li><li>
+<p>In-memory caching is implemented using Rails.cache, with a TTL of 30 minutes, for calls made with zip-codes. This is to reduce the number of API calls and improve performance. Cached data is used if available, otherwise a new API call is made.</p>
+</li></ul>
+
+<h2 id="label-Testing-3A">Testing:</h2>
+<ul><li>
+<p>Includes Routing, Request and Service unit tests</p>
+</li><li>
+<p>Testing instructions <code>bundle exec rspec -f doc</code></p>
+</li><li>
+<p>NOTE: <em>I had plans for cucumber tests, they looked promising, except Capybara’s webdriver doesn’t really play nice with JS, so does not register changes made by JS, including through turbo… so scrapped them for now. The feature scenarios and step definitions themselves are included for reference.</em></p>
+</li></ul>
+
+<pre class="code ruby"><code class="ruby">Feature: User gets weather forecast
+  A user visits the site and looks up weather forecast data for their address
+
+  Scenario: User provides valid city
+    Given  I visit the weather forecast page
+    When I enter &#39;Denver, CO&#39; into the &#39;city&#39; field
+    And I click the &#39;Get Forecast&#39; button
+    Then I should see the current weather conditions
+    And I should see a 5-day weather forecast
+    And I should see appropriate weather icons for each day
+
+  Scenario: User provides invalid city name
+    Given  I visit the weather forecast page
+    When I enter &#39;InvalidCity&#39; into the &#39;city&#39; field
+    And I click the &#39;Get Forecast&#39; button
+    Then I should not see any weather data
+
+  Scenario: User provides valid zip code
+    Given  I visit the weather forecast page
+    When I enter &#39;80202&#39; into the &#39;zip&#39; field
+    And I click the &#39;Get Forecast&#39; button
+    Then I should see the current weather conditions
+    And I should see a 5-day weather forecast
+    And I should see appropriate weather icons for each day
+
+  Scenario: User provides zip code for cached value
+    Given  I visit the weather forecast page
+    And the value for zip code &#39;80202&#39; is cached
+    When I enter &#39;80202&#39; into the &#39;zip&#39; field
+    And I click the &#39;Get Forecast&#39; button
+    Then I should see the current weather conditions
+    And I should see a 5-day weather forecast
+    And I should see appropriate weather icons for each day
+    And I should see an indicator that the data was retrieved from cache
+
+  Scenario: User provides invalid zip code
+    Given  I visit the weather forecast page
+    When I enter &#39;99999&#39; into the &#39;zip&#39; field
+    And I click the &#39;Get Forecast&#39; button
+    Then I should not see any weather data
+</code></pre>
+
+<h2 id="label-Docs-3A">Docs:</h2>
+<ul><li>
+<p>Uses YARD to generate documentation from code comments</p>
+</li><li>
+<p>To generate docs, run: <code>yard doc</code></p>
+</li><li>
+<p>To view docs, open <code>doc/index.html</code> in a web browser</p>
+</li><li>
+<p>can also be viewed by running <code>yard server</code> and visiting <code>http://localhost:8808</code> in a web browser</p>
+</li></ul>
+
+<p><img src="https://github.com/eprislac/forecastro/blob/main/public/docs1.png?raw=true" alt="docs1"> <img src="https://github.com/eprislac/forecastro/blob/main/public/docs2.png?raw=true" alt="docs2"></p>
+</div></div>
+
+      <div id="footer">
+  Generated on Sat Oct 11 20:04:47 2025 by
+  <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
+  0.9.37 (ruby-3.4.5).
+</div>
+
+    </div>
+  </body>
+</html>
