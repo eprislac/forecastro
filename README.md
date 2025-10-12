@@ -30,7 +30,7 @@ A simple Ruby on Rails application that provides weather forecasts using the Wea
 
 - Testing instructions
   `bundle exec rspec -f doc`
-  NOTE: I had plans for cucmber tests, the looked promising, except Capybara's webdriver doesn't really play nice with JS, so does not register changes made by JS, including through turbo... so scrapped them for now. the test themselves are included for reference.
+  NOTE: I had plans for cucumber tests, they looked promising, except Capybara's webdriver doesn't really play nice with JS, so does not register changes made by JS, including through turbo... so scrapped them for now. The feature scenarios and step definitions themselves are included for reference.
 
 ```gherkin
 Feature: User gets weather forecast

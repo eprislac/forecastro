@@ -53,22 +53,6 @@
                 focus:outline-none focus:shadow-outline
               "
             >Get Forecast</button>
-            <%# Using button_to was causing a full page refresh instead of a
-            <%# <%= button_to "Get Forecast", %>
-            <%# get_forecast_path(params[:zip], params[:city]), %>
-            <%# form: { %>
-            <%#   data: { %>
-            <%#     turbo: true, %>
-            <%#     turbo_frame: "get_forecast", %>
-            <%#     turbo_method: "post", %>
-            <%#     remote: true, %>
-            <%#     turbo_stream: true %>
-            <%#   }, %>
-            <%# }, %>
-            <%# headers: { Accept: "text/vnd.turbo-stream.html" }, %>
-            <%# class: %>
-            <%#   "bg-blue-900 hover:bg-blue-700 text-white font-bold \ %>
-            <%#                                                   py-2 px-4 rounded focus:outline-none focus:shadow-outline" %1> %>
           </div>
       </div>
     <% end %>
@@ -92,11 +76,6 @@
           button.addEventListener("click", () => {
             event.preventDefault();
             document.getElementById('address').requestSubmit();
-          <%# const submitButton = form.querySelector('button[type="submit"]'); %>
-          <%# if (submitButton) { %>
-          <%#   submitButton.disabled = true; %>
-          <%#   submitButton.textContent = "Loading..."; %>
-          <%# } %>
         });
       }
     });
