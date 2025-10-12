@@ -46,8 +46,8 @@
 
 - Includes Routing, Request and Service unit tests
 - Testing instructions
-  `bundle exec rspec -f doc`
-- NOTE: _I had plans for cucumber tests, they looked promising, except Capybara's webdriver doesn't really play nice with JS, so does not register changes made by JS, including through turbo... so scrapped them for now. The feature scenarios and step definitions themselves are included for reference._
+- `bundle exec rspec -f doc`
+- `bundle exec bin/cucumber`
 
 ```gherkin
 Feature: User gets weather forecast
