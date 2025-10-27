@@ -74,7 +74,7 @@ group :test do
   gem "faker", "~> 3.5"
   gem "rspec-expectations", "~> 3.13"
   gem "rspec-rails", "~> 8.0"
-  gem "webmock", "~> 3.25"
+  gem "webmock", "~> 3.26"
   gem "simplecov", "~> 0.22.0"
   gem "fasterer", "~> 0.11.0"
   gem "simplecov-lcov", "~> 0.9.0"
